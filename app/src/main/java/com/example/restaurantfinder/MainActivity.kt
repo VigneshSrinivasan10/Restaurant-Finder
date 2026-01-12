@@ -22,14 +22,19 @@ import kotlinx.coroutines.withContext
 import android.widget.Button
 import android.widget.ProgressBar
 import android.widget.Spinner
+import android.widget.TextView
+import com.google.android.material.slider.Slider
 
 class MainActivity : AppCompatActivity() {
 
     private lateinit var fusedLocationClient: FusedLocationProviderClient
     private lateinit var cuisineSpinner: Spinner
+    private lateinit var radiusSlider: Slider
+    private lateinit var radiusValueTextView: TextView
     private lateinit var findRestaurantsButton: Button
     private lateinit var progressBar: ProgressBar
 
+    private var selectedRadius: Int = 5000
     private val LOCATION_PERMISSION_REQUEST_CODE = 1001
 
     // Replace with your actual Google Places API key
@@ -65,10 +70,13 @@ class MainActivity : AppCompatActivity() {
         fusedLocationClient = LocationServices.getFusedLocationProviderClient(this)
 
         cuisineSpinner = findViewById(R.id.cuisineSpinner)
+        radiusSlider = findViewById(R.id.radiusSlider)
+        radiusValueTextView = findViewById(R.id.radiusValueTextView)
         findRestaurantsButton = findViewById(R.id.findRestaurantsButton)
         progressBar = findViewById(R.id.progressBar)
 
         setupCuisineSpinner()
+        setupRadiusSlider()
 
         findRestaurantsButton.setOnClickListener {
             if (checkLocationPermission()) {
@@ -83,6 +91,14 @@ class MainActivity : AppCompatActivity() {
         val adapter = ArrayAdapter(this, android.R.layout.simple_spinner_item, cuisines)
         adapter.setDropDownViewResource(android.R.layout.simple_spinner_dropdown_item)
         cuisineSpinner.adapter = adapter
+    }
+
+    private fun setupRadiusSlider() {
+        radiusSlider.addOnChangeListener { slider, value, fromUser ->
+            selectedRadius = value.toInt()
+            val distanceInKm = value / 1000
+            radiusValueTextView.text = String.format("%.1f km", distanceInKm)
+        }
     }
 
     private fun checkLocationPermission(): Boolean {
@@ -160,7 +176,7 @@ class MainActivity : AppCompatActivity() {
         CoroutineScope(Dispatchers.Main).launch {
             try {
                 val placesService = PlacesApiService(apiKey)
-                val restaurants = placesService.searchRestaurants(latitude, longitude, cuisine)
+                val restaurants = placesService.searchRestaurants(latitude, longitude, cuisine, selectedRadius)
 
                 showLoading(false)
 
@@ -174,6 +190,8 @@ class MainActivity : AppCompatActivity() {
                     val intent = Intent(this@MainActivity, RestaurantListActivity::class.java)
                     intent.putExtra("restaurants", ArrayList(restaurants))
                     intent.putExtra("cuisine", cuisine)
+                    intent.putExtra("latitude", latitude)
+                    intent.putExtra("longitude", longitude)
                     startActivity(intent)
                 }
             } catch (e: Exception) {

@@ -5,9 +5,12 @@ An Android application that helps you find the top 5 restaurants near your locat
 ## Features
 
 - **Location-based search**: Uses your current location to find nearby restaurants
+- **Adjustable search radius**: Slider to customize search radius from 500m to 10km
 - **Cuisine selection**: Choose from 20+ cuisine types (Italian, Chinese, Japanese, Mexican, Indian, Thai, and more)
 - **Top-rated results**: Shows the top 5 restaurants sorted by Google ratings
 - **Detailed information**: Displays restaurant name, address, rating, number of reviews, and current open/closed status
+- **Interactive map view**: Visualize restaurant locations on a map with color-coded rating markers
+- **Custom map markers**: Pins show ratings with color indicators (green for 4.5+, orange for lower ratings)
 
 ## Prerequisites
 
@@ -76,8 +79,10 @@ private val apiKey = "YOUR_API_KEY_HERE"  // Replace with your actual API key
 1. **Launch the app**: Open Restaurant Finder on your device
 2. **Grant location permission**: When prompted, allow the app to access your location
 3. **Select a cuisine**: Choose your preferred cuisine type from the dropdown menu
-4. **Find restaurants**: Tap the "Find Restaurants" button
-5. **View results**: Browse the top 5 restaurants sorted by rating
+4. **Adjust search radius**: Use the slider to set your desired search radius (500m to 10km)
+5. **Find restaurants**: Tap the "Find Restaurants" button
+6. **View results**: Browse the top 5 restaurants sorted by rating
+7. **View on map**: Tap the "View on Map" button to see all restaurants on an interactive map with rating markers
 
 ## Permissions
 
@@ -97,15 +102,17 @@ Restaurant-Finder/
 │       └── main/
 │           ├── AndroidManifest.xml           # App manifest with permissions
 │           ├── java/com/example/restaurantfinder/
-│           │   ├── MainActivity.kt           # Main screen with cuisine selection
-│           │   ├── RestaurantListActivity.kt # Results screen
-│           │   ├── Restaurant.kt             # Data model
+│           │   ├── MainActivity.kt           # Main screen with cuisine selection and radius slider
+│           │   ├── RestaurantListActivity.kt # Results screen with map button
+│           │   ├── MapActivity.kt            # Map view with restaurant markers
+│           │   ├── Restaurant.kt             # Data model with coordinates
 │           │   ├── RestaurantAdapter.kt      # RecyclerView adapter
 │           │   └── PlacesApiService.kt       # Google Places API integration
 │           └── res/
 │               ├── layout/                   # XML layouts
 │               │   ├── activity_main.xml
 │               │   ├── activity_restaurant_list.xml
+│               │   ├── activity_map.xml
 │               │   └── item_restaurant.xml
 │               └── values/                   # Resources (strings, colors, themes)
 │                   ├── strings.xml
@@ -122,11 +129,12 @@ Restaurant-Finder/
 - **Android SDK**: Android application framework
 - **Google Play Services Location**: For getting user location
 - **Google Places API**: For restaurant search and data
+- **Google Maps SDK**: For displaying interactive maps
 - **OkHttp**: HTTP client for API requests
 - **Gson**: JSON parsing
 - **Coroutines**: Asynchronous programming
 - **RecyclerView**: For displaying restaurant list
-- **Material Design Components**: For modern UI
+- **Material Design Components**: For modern UI with sliders
 
 ## Troubleshooting
 
@@ -137,7 +145,7 @@ Restaurant-Finder/
 
 ### No restaurants found
 - Try selecting a different cuisine
-- Increase your search radius (modify `radius` parameter in PlacesApiService)
+- Increase your search radius using the slider (up to 10km)
 - Check that you're in an area with restaurants
 - Verify your API key is valid and has the Places API enabled
 
@@ -163,13 +171,14 @@ Google Places API is a paid service, but Google provides:
 ## Future Enhancements
 
 Potential features to add:
-- Map view of restaurant locations
 - Ability to open in Google Maps for navigation
-- Restaurant photos
-- More filtering options (price level, distance, open now)
-- Favorites/bookmarks
-- Share restaurant details
+- Restaurant photos in the list and map
+- More filtering options (price level, currently open, specific dietary restrictions)
+- Favorites/bookmarks with local storage
+- Share restaurant details with friends
 - Multiple language support
+- Restaurant details page with reviews
+- Directions and estimated travel time
 
 ## License
 
