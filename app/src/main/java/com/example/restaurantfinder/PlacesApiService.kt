@@ -54,7 +54,9 @@ class PlacesApiService(private val apiKey: String) {
                             address = place.vicinity ?: "Address not available",
                             rating = place.rating ?: 0.0,
                             userRatingsTotal = place.userRatingsTotal ?: 0,
-                            isOpenNow = place.openingHours?.openNow
+                            isOpenNow = place.openingHours?.openNow,
+                            latitude = place.geometry?.location?.lat ?: 0.0,
+                            longitude = place.geometry?.location?.lng ?: 0.0
                         )
                     }
             } else {
@@ -79,11 +81,21 @@ class PlacesApiService(private val apiKey: String) {
         @SerializedName("user_ratings_total")
         val userRatingsTotal: Int?,
         @SerializedName("opening_hours")
-        val openingHours: OpeningHours?
+        val openingHours: OpeningHours?,
+        val geometry: Geometry?
     )
 
     data class OpeningHours(
         @SerializedName("open_now")
         val openNow: Boolean?
+    )
+
+    data class Geometry(
+        val location: Location?
+    )
+
+    data class Location(
+        val lat: Double?,
+        val lng: Double?
     )
 }

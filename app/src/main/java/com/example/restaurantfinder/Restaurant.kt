@@ -9,5 +9,7 @@ data class Restaurant(
     val address: String,
     val rating: Double,
     val userRatingsTotal: Int,
-    val isOpenNow: Boolean?
+    val isOpenNow: Boolean?,
+    val latitude: Double,
+    val longitude: Double
 ) : Parcelable
