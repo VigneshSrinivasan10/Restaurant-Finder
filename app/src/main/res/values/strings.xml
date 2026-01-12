@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Restaurant Finder</string>
+    <string name="select_cuisine">Select Your Cuisine</string>
+    <string name="find_restaurants">Find Restaurants</string>
+    <string name="location_permission_required">Location permission is required to find restaurants near you</string>
+    <string name="enable_location">Please enable location services</string>
+    <string name="searching">Searching for restaurants...</string>
+    <string name="no_restaurants_found">No restaurants found</string>
+    <string name="error_occurred">An error occurred. Please try again.</string>
+</resources>
