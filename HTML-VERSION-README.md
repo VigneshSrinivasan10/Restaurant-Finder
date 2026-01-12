@@ -4,11 +4,14 @@ A simple, single-file web application to find restaurants near you. No installat
 
 ## 🚀 Quick Start
 
-### 1. Get Your Google Places API Key
+### 1. Get Your Google API Key
 
 1. Go to [Google Cloud Console](https://console.cloud.google.com/)
 2. Create a project or select existing one
-3. Enable **Places API** and **Maps JavaScript API**
+3. Enable these APIs:
+   - **Places API**
+   - **Maps JavaScript API**
+   - **Geocoding API** (for location text search)
 4. Create an API key under "Credentials"
 5. Copy your API key
 
@@ -30,12 +33,14 @@ const API_KEY = 'AIzaSyC...your-key-here';
 
 1. **Desktop**: Double-click `restaurant-finder.html`
 2. **Mobile**: Transfer the file to your phone and open with any browser
-3. Allow location access when prompted
+3. **Enter your location** in the text box (e.g., "San Francisco" or "New York, NY")
+   - OR leave it empty to use GPS (will ask for permission)
 4. Select cuisine, adjust radius, click "Find Restaurants"
 
 ## ✨ Features
 
-- 🌍 **Uses your location** - Browser geolocation API
+- 📍 **Two ways to set location** - Type your city/address OR use GPS (no permissions required!)
+- 🌍 **Smart location detection** - Works even if GPS is disabled
 - 🍕 **20+ cuisines** - Italian, Chinese, Japanese, Mexican, and more
 - 📏 **Adjustable radius** - 500m to 10km slider
 - ⭐ **Top 5 results** - Sorted by Google ratings
